@@ -1,0 +1,30 @@
+name: Build SensibleToolbox
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout kódu
+        uses: actions/checkout@v3
+
+      - name: Nastavení Java 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Kompilace pomocí Maven
+        run: mvn clean package -DskipTests
+
+      - name: Nahrání .jar jako artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: SensibleToolbox-1.21
+          path: target/SensibleToolbox*.jar
